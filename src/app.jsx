@@ -10,6 +10,7 @@ export function App() {
   const [countries, setCountries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [favourites, setFavourites] = useState([]);
 
   useEffect(() => {
     async function fetchCountries() {
@@ -30,6 +31,13 @@ export function App() {
      fetchCountries();
 }, [])
 
+
+function handleAddFavourite(code) {
+  if (!favourites.includes(code)) {
+    setFavourites([...favourites,code]);
+  }
+}
+
   return (
     <BrowserRouter>
       <nav>
@@ -40,7 +48,7 @@ export function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/countries" element={<Countries countries={countries} loading={loading} error={error} />} />
+        <Route path="/countries" element={<Countries countries={countries} loading={loading} error={error} favourites={favourites} onAddFavourite={handleAddFavourite} />} />
         <Route path="/about" element={<About />} />
         <Route path="/country/:code" element={<CountryDetails countries={countries} loading={loading} error={error} />} />
       </Routes>
