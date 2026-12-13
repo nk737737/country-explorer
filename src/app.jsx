@@ -31,6 +31,7 @@ export function App() {
      fetchCountries();
 }, [])
 
+console.log("App render");
 
 function handleAddFavourite(code) {
   if (!favourites.includes(code)) {
