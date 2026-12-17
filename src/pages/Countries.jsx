@@ -30,6 +30,15 @@ function Countries({countries, loading, error, favourites, onAddFavourite}) {
 
         <h1>Countries Explorer</h1>
         <p>Favourites: {favourites.length}</p>
+        <form onSubmit={(event) => event.preventDefault()}>
+            <button 
+            type="button"
+            onClick={() => {
+            setSelectedRegion("All")
+            setSearchedCountry("");
+                }}>
+                Reset
+                </button>
          <select value={selectedRegion}
          onChange={(event) => setSelectedRegion(event.target.value)}> 
          
@@ -46,8 +55,16 @@ function Countries({countries, loading, error, favourites, onAddFavourite}) {
             value={searchedCountry}
             onChange={(event) => setSearchedCountry(event.target.value)}
         />
+        </form>
         <p>Selected region: {selectedRegion}</p>
         <p>Selected Country: {searchedCountry}</p>
+
+        <p>{searchedCountries.length === 0 
+        ? "No countries found." 
+        : null
+        }</p>
+
+        <div className="countries-grid">
         {
             searchedCountries.map(country => {
                 return <CountryCard 
@@ -60,8 +77,10 @@ function Countries({countries, loading, error, favourites, onAddFavourite}) {
                 code={country.cca3}
              />
             }
-            )
+            ) 
         }
+        </div>
+
        </>
     )
 }

@@ -1,16 +1,23 @@
+import './app.css'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Countries from './pages/Countries.jsx'
 import About from './pages/About.jsx'
 import CountryDetails from './pages/CountryDetails.jsx'
 import {useState, useEffect} from "react"; 
+import Favourites from './pages/Favourites.jsx'
 
 export function App() {
 
   const [countries, setCountries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [favourites, setFavourites] = useState([]);
+
+  const [favourites, setFavourites] = useState(() => {
+    const savedFavourites = localStorage.getItem("favourites");
+
+    return savedFavourites ? JSON.parse(savedFavourites) : [];
+});
 
   useEffect(() => {
     async function fetchCountries() {
@@ -31,12 +38,26 @@ export function App() {
      fetchCountries();
 }, [])
 
-console.log("App render");
+  useEffect(() => {
+    localStorage.setItem("favourites", JSON.stringify(favourites));
+}, [favourites]);
+
+
+console.log("App render"); 
 
 function handleAddFavourite(code) {
   if (!favourites.includes(code)) {
     setFavourites([...favourites,code]);
   }
+}
+
+function handleRemoveFavourite(code) {
+
+    const updatedFavorites = favourites.filter(
+      favourite => favourite !== code 
+    );
+
+    setFavourites(updatedFavorites);
 }
 
   return (
@@ -45,13 +66,33 @@ function handleAddFavourite(code) {
         <Link to="/">Home</Link>
         <Link to="/countries">Countries</Link>
         <Link to="/about">About</Link>
+        <Link to="/favourites">Favourites</Link>
       </nav>
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/countries" element={<Countries countries={countries} loading={loading} error={error} favourites={favourites} onAddFavourite={handleAddFavourite} />} />
+        <Route path="/countries" element={<Countries
+         countries={countries} 
+         loading={loading} 
+         error={error} 
+         favourites={favourites} 
+         onAddFavourite={handleAddFavourite} 
+        />} />
         <Route path="/about" element={<About />} />
-        <Route path="/country/:code" element={<CountryDetails countries={countries} loading={loading} error={error} />} />
+        <Route path="/country/:code" element={
+          <CountryDetails 
+          countries={countries} 
+          loading={loading} 
+          error={error} 
+          />
+          } />
+        <Route path="/favourites" element={
+          <Favourites 
+          countries={countries}
+          favourites={favourites}
+          onRemoveFavourite={handleRemoveFavourite} 
+          />
+          } />
       </Routes>
     </BrowserRouter>
   )
