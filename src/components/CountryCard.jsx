@@ -1,18 +1,18 @@
-import {Link} from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
-function CountryCard(props) {
+function CountryCard({ name, capital, region, population, code, onAddFavourite, onRemoveFavourite }) {
     return (
         <div className="country-card">
-        <h2>Country: <Link to={`/country/${props.code}`}>{props.name}</Link> </h2>
-        <p>Capital: {props.capital}</p>
-        <p>Region: {props.region}</p>
-        <p>Population: {props.population}</p>
-        { props.onAddFavourite && (<button onClick={() => props.onAddFavourite(props.code)}>
-            Add to favourites
+            <h2>Country: <Link to={`/country/${code}`}>{name}</Link> </h2>
+            <p>Capital: {capital}</p>
+            <p>Region: {region}</p>
+            <p>Population: {population}</p>
+            {onAddFavourite && (<button onClick={() => onAddFavourite(code)}>
+                Add to favourites
             </button>
-        )}
-            { props.onRemoveFavourite && (<button onClick={() => props.onRemoveFavourite(props.code)}>
-            Remove from favourites
+            )}
+            {onRemoveFavourite && (<button onClick={() => onRemoveFavourite(code)}>
+                Remove from favourites
             </button>
             )}
         </div>

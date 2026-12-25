@@ -1,87 +1,84 @@
-import CountryCard from "../components/CountryCard"; 
-import {useState} from "react"; 
+import CountryCard from "../components/CountryCard";
+import { useState } from "react";
 
-function Countries({countries, loading, error, favourites, onAddFavourite}) {
+function Countries({ countries, loading, error, favourites, onAddFavourite }) {
 
     const [selectedRegion, setSelectedRegion] = useState("All");
     const [searchedCountry, setSearchedCountry] = useState("");
 
-    if (loading === true) {
-        return (<p>Loading...</p>)
+    if (loading) {
+        return <p>Loading...</p>;
     }
 
-    if (error !== null) {
-        return (<p>{error}</p>)
+    if (error) {
+        return <p>{error}</p>;
     }
 
-    const filteredCountries = selectedRegion === "All" 
-            ? countries 
-            : countries.filter(country => country.region === selectedRegion)
+    const filteredCountries = selectedRegion === "All"
+        ? countries
+        : countries.filter(country => country.region === selectedRegion)
 
     const searchedCountries = filteredCountries.filter(country => {
         const name = country.name.common.toLowerCase()
         const query = searchedCountry.toLowerCase()
 
         return name.includes(query)
-})
+    })
 
     return (
         <>
 
-        <h1>Countries Explorer</h1>
-        <p>Favourites: {favourites.length}</p>
-        <form onSubmit={(event) => event.preventDefault()}>
-            <button 
-            type="button"
-            onClick={() => {
-            setSelectedRegion("All")
-            setSearchedCountry("");
-                }}>
-                Reset
+            <h1>Countries Explorer</h1>
+            <p>Favourites: {favourites.length}</p>
+            <form onSubmit={(event) => event.preventDefault()}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        setSelectedRegion("All")
+                        setSearchedCountry("");
+                    }}>
+                    Reset
                 </button>
-         <select value={selectedRegion}
-         onChange={(event) => setSelectedRegion(event.target.value)}> 
-         
-            <option value="All">All</option>
-            <option value="Europe">Europe</option>
-            <option value="Asia">Asia</option>
-            <option value="Africa">Africa</option>
-            <option value="Americas">Americas</option>
-            <option value="Oceania">Oceania</option>
-        </select>
-        <input
-            type="text"
-            placeholder="Search country.."
-            value={searchedCountry}
-            onChange={(event) => setSearchedCountry(event.target.value)}
-        />
-        </form>
-        <p>Selected region: {selectedRegion}</p>
-        <p>Selected Country: {searchedCountry}</p>
+                <select value={selectedRegion}
+                    onChange={(event) => setSelectedRegion(event.target.value)}
+                    aria-label="Filter by region">
 
-        <p>{searchedCountries.length === 0 
-        ? "No countries found." 
-        : null
-        }</p>
+                    <option value="All">All</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Africa">Africa</option>
+                    <option value="Americas">Americas</option>
+                    <option value="Oceania">Oceania</option>
+                </select>
+                <input
+                    type="text"
+                    placeholder="Search country.."
+                    value={searchedCountry}
+                    onChange={(event) => setSearchedCountry(event.target.value)}
+                    aria-label="Search countries by name"
+                />
+            </form>
 
-        <div className="countries-grid">
-        {
-            searchedCountries.map(country => {
-                return <CountryCard 
-                name={country.name.common}
-                capital={country.capital?.[0]?? "Not available"}
-                region={country.region}
-                population={country.population}
-                onAddFavourite={onAddFavourite}
-                key={country.cca3}
-                code={country.cca3}
-             />
-            }
-            ) 
-        }
-        </div>
+            {searchedCountries.length === 0 && <p>No countries found.</p>}
 
-       </>
+            <div className="countries-grid">
+                {
+                    searchedCountries.map(country => {
+                        return <CountryCard
+                            name={country.name.common}
+                            capital={country.capital?.[0] ?? "Not available"}
+                            region={country.region}
+                            population={country.population}
+                            onAddFavourite={onAddFavourite}
+                            key={country.cca3}
+                            code={country.cca3}
+                        />
+                    }
+                    )
+                }
+            </div>
+
+        </>
     )
 }
 
